@@ -1,7 +1,11 @@
 import SwiftUI
 
 struct TouchCaptureView: View {
-    @StateObject private var sender = TCPDeltaSender()
+    // Put your PC's IP here (the PC app shows it in its window)
+    private let pcIP = "192.168.1.100"
+    private let pcPort: UInt16 = 5005
+
+    @StateObject private var sender = UDPDeltaSender()
 
     var body: some View {
         ZStack {
@@ -25,7 +29,7 @@ struct TouchCaptureView: View {
             )
         }
         .onAppear {
-            sender.startListening()
+            sender.start(host: pcIP, port: pcPort)
         }
     }
 }
